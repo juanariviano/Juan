@@ -3,6 +3,7 @@
     { "id": "top", "label": "home" },
     { "id": "work", "label": "work" },
     { "id": "projects", "label": "projects" },
+    { "id": "hackathons", "label": "hackathons" },
     { "id": "about", "label": "about" },
     { "id": "contact", "label": "contact" }
   ],

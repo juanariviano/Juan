@@ -1,0 +1,172 @@
+{
+  "section": {
+    "number": "03",
+    "eyebrow": "team projects",
+    "title": "hackathon stories"
+  },
+  "storyLabels": {
+    "action": "read story",
+    "open": "Read story for {name}",
+    "close": "Close story",
+    "flow": "How to use it",
+    "technical": "How it works",
+    "technicalDetails": "View technical details",
+    "contribution": "My contribution"
+  },
+  "items": [
+    {
+      "name": "Neuronesia",
+      "result": "Participant",
+      "role": "Frontend",
+      "description": "Aivise is an AI chatbot for exploring ideas from books by business experts. Choose a mentor, type or speak a question, and get an answer informed by the selected author's writing.",
+      "image": "/hackathons/neuronesia.png",
+      "readme": "neuronesia",
+      "github": "https://github.com/JustKalvin/Neuronesia",
+      "tech": ["React", "JavaScript", "Tailwind", "n8n"],
+      "story": {
+        "intro": "When you have a specific question, finding the right passage in a book can take time. We built Aivise so people could choose a mentor, ask a question, and get an answer informed by that mentor's writing.",
+        "flow": [
+          "Choose a mentor for the topic you want to discuss.",
+          "Type your question or ask it out loud.",
+          "Read the answer in the chat."
+        ],
+        "flowchart": [
+          { "label": "Prepare material from the books" },
+          { "label": "Choose a mentor and ask a question" },
+          { "label": "Find matching passages" },
+          { "label": "Use those passages to write an answer" }
+        ],
+        "technical": [
+          {
+            "title": "The books behind the chatbot",
+            "description": "The chatbot draws on three books. Michael E. Gerber corresponds to The E-Myth, Stephen R. Covey to The 7 Habits of Highly Effective People, and Eric Ries to The Lean Startup. The mentor you choose determines which book the chatbot draws from."
+          },
+          {
+            "title": "Split the book text into short passages",
+            "description": "In this kind of search, the text is typically split into short passages called chunks. A chunk might contain a few sentences about one idea. Its length can be set by paragraph boundaries or by the number of tokens."
+          },
+          {
+            "title": "Represent each passage as numbers",
+            "description": "An embedding model reads text in small units called tokens, such as words, parts of words, or punctuation marks. It turns each chunk into a set of numbers that represents its meaning. That set is called an embedding. In this kind of workflow, Pinecone keeps embeddings separate by mentor so the corresponding passages can be found again."
+          },
+          {
+            "title": "Send the question from the chat",
+            "description": "If the user speaks into the microphone, the browser turns their speech into text first. React then sends the question and the mentor's code to n8n, which coordinates the search and response."
+          },
+          {
+            "title": "Find passages with a similar meaning",
+            "description": "The mentor's code identifies which collection Pinecone should search. In this kind of search, the question also becomes an embedding. Pinecone uses those numbers to find passages with a similar meaning. A question about setting priorities might surface a passage about putting first things first."
+          },
+          {
+            "title": "Show the answer in the chat",
+            "description": "The AI uses the matching passages to write a response. n8n sends it back to the app, and React displays it in the chat under the selected mentor's name."
+          }
+        ],
+        "contribution": "I designed and built the chat interface, from the mentor picker to the conversation screen."
+      }
+    },
+    {
+      "name": "LuxBid",
+      "result": "3rd Place",
+      "role": "Frontend",
+      "description": "A blockchain-based auction app for luxury goods. Buyers can browse items and follow the price as bids come in. A smart contract checks each bid and records the ones it accepts.",
+      "image": "/hackathons/luxbid.png",
+      "readme": "luxbid",
+      "github": "https://github.com/ronyandrean/LuxBid",
+      "tech": ["React", "TypeScript", "Tailwind", "Motoko"],
+      "story": {
+        "intro": "We wanted to see how a blockchain could run an auction. In LuxBid, a smart contract checks every bid and records the ones it accepts. Buyers and sellers can see how the price changes as the auction progresses.",
+        "flow": [
+          "Sign in and choose an item up for auction.",
+          "Place a bid and check the latest price.",
+          "See the winning bid when the auction ends."
+        ],
+        "flowchart": [
+          { "label": "Seller creates an auction" },
+          { "label": "Buyer places a bid" },
+          {
+            "label": "Does the bid meet the rules?",
+            "branches": [
+              { "condition": "Yes", "label": "Record the bid" },
+              { "condition": "No", "label": "Reject the bid" }
+            ]
+          },
+          { "label": "Show the result in the app" }
+        ],
+        "technical": [
+          {
+            "title": "Create an auction",
+            "description": "The seller enters the item name, description, starting price, buy-now price, and auction duration. The app calculates the end time and sends the details to a Motoko smart contract running on the Internet Computer network."
+          },
+          {
+            "title": "Check the bid",
+            "description": "When a buyer places a bid, React sends the item ID and bid amount to the contract. The contract checks that the auction is still open and that the new bid is above the current price."
+          },
+          {
+            "title": "Record accepted bids",
+            "description": "The contract saves the bid amount, the bidder, and the time of the bid. The accepted bid becomes the new highest price. If it reaches the buy-now price, the contract closes the auction immediately."
+          },
+          {
+            "title": "Show the result",
+            "description": "The app tells the buyer whether their bid was accepted. After a successful bid, React fetches the updated details and displays the new highest price and bid history."
+          }
+        ],
+        "contribution": "I built the screens for browsing auctions and placing bids. Our team placed third."
+      }
+    },
+    {
+      "name": "Phisang",
+      "result": "Top 30",
+      "role": "Frontend & Backend",
+      "description": "A web app and Chrome extension for checking suspicious links before you open them. Phisang looks at the address first, scans the page when it needs more information, and explains what led to the risk level.",
+      "image": "/hackathons/phisang.png",
+      "readme": "phisang",
+      "github": "https://github.com/juanariviano/Phisang",
+      "live": "https://phisang.kennethsunjaya.com/",
+      "tech": ["Python", "FastAPI", "React", "Chrome Extension", "Machine Learning"],
+      "story": {
+        "intro": "Scam links can appear in chat messages, online shops, or QR codes. Their addresses often look ordinary. We built Phisang to help people assess a link before opening the page or entering personal information.",
+        "flow": [
+          "Paste a link into Phisang, or click a link in Chrome with the extension enabled.",
+          "Wait for the scan. The extension pauses the page while it checks the link.",
+          "See the risk level and what led to it. The extension blocks access when the risk is high."
+        ],
+        "flowchart": [
+          { "label": "Submit a link" },
+          { "label": "Check the link address" },
+          {
+            "label": "Can we assess the risk yet?",
+            "branches": [
+              { "condition": "Yes", "label": "Use the address check" },
+              { "condition": "Not yet", "label": "Scan the page" }
+            ]
+          },
+          { "label": "Show the risk level and why" }
+        ],
+        "technical": [
+          {
+            "title": "Receive the link",
+            "description": "The website and Chrome extension send links to the same FastAPI service. It standardizes the address and filters out links that point to file downloads."
+          },
+          {
+            "title": "Check past scans and known threats",
+            "description": "If the link has been scanned before, Phisang can reuse the result saved in SQL Server. For a fresh scan, it checks the address against URLhaus, a list of links reported to distribute malware."
+          },
+          {
+            "title": "Look for clues in the address",
+            "description": "If the link needs more checks, Phisang looks for suspicious patterns in the address. Sometimes the address alone provides enough information to assess the risk before the page opens."
+          },
+          {
+            "title": "Scan the page when needed",
+            "description": "If the address check is inconclusive, Phisang opens the page in Chromium. The laya_v3 model reads its HTML, which describes how the page is structured. Phisang combines those findings with the address check to assess the risk."
+          },
+          {
+            "title": "Show the scan result",
+            "description": "The Phisang website shows the risk level and what led to it. The extension blocks access to high-risk links. If Phisang cannot scan the page, it reports that a result is unavailable."
+          }
+        ],
+        "contribution": "I worked on the user interface and the backend that scans links. Phisang placed in the top 30."
+      }
+    }
+  ]
+}

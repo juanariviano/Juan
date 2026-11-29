@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { DownloadSimple, X } from "@phosphor-icons/react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { profile } from "../content";
-import { publicUrl } from "../utils/utils";
-import Button from "./ui/Button";
+import { profile } from "../../content";
+import { publicUrl } from "../../utils/utils";
+import Button from "../ui/Button";
 
 export default function CvModal({ open, onClose }) {
   const reduce = useReducedMotion();

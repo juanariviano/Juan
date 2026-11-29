@@ -1,47 +1,45 @@
 # Aivise: Personalized AI Advisor & Analytic Chatbot
 
-**Aivise** adalah platform AI interaktif yang memadukan analisis data, prediksi bisnis, dan saran personal berdasarkan tokoh inspiratif dunia usaha. Dibangun untuk memberikan insight berbasis data dan panduan dari mentor legendaris secara interaktif dan dapat dikustomisasi.
+**Aivise** combines data analysis, business forecasts, and personalized advice based on the ideas of business authors. Users can choose a mentor and explore insights from their own data.
 
 ---
 
-## Fitur Utama
+## Main features
 
-### 1. AI Chatbot dengan Mentor Personal
-- Pilih mentor (Michael Gerber, Stephen Covey, Eric Ries) yang akan memengaruhi gaya dan isi jawaban AI.
-- Setiap mentor memiliki `mentorCode` unik (ex: `EMYTH`, `7HABITS`, `LEAN`).
-- Gunakan input teks atau suara (Speech Recognition support).
+### 1. AI chatbot with a choice of mentors
+- Choose Michael Gerber, Stephen Covey, or Eric Ries to shape the content and style of the AI's answers.
+- Each mentor has a unique `mentorCode`, such as `EMYTH`, `7HABITS`, or `LEAN`.
+- Enter a question by typing or using speech recognition.
 
-### 2. Analisis Otomatis dari File CSV
-- Upload file CSV via form.
-- Lakukan:
-  - Statistik deskriptif (min, mean, max, median, variance, range).
-  - Visualisasi bar chart menggunakan QuickChart API.
-  - Insight otomatis (dengan AI Agent).
-  - Prediksi regresi linear.
+### 2. Automated CSV analysis
+- Upload a CSV file through the form.
+- Review descriptive statistics including the minimum, mean, maximum, median, variance, and range.
+- View bar charts generated with the QuickChart API.
+- Get a summary from the AI agent and predictions from linear regression.
 
-### 3. Prediksi Bisnis
-- Model Linear Regression akan memprediksi kolom seperti `Profit` atau `GrowthRate`.
-- Model dilatih secara dinamis di n8n tanpa menyimpan model secara berat di frontend.
+### 3. Business forecasts
+- A linear regression model predicts values for columns such as `Profit` or `GrowthRate`.
+- n8n trains the model on demand and handles it on the backend.
 
-### 4. Tutorial Interaktif
-- Modal tutorial berbasis langkah (`TutorialModal`) muncul otomatis untuk pengguna baru.
-- Highlight elemen tertentu (dropdown, input, mic) untuk onboarding yang intuitif.
+### 4. Interactive tutorial
+- New users see a step-by-step tutorial in `TutorialModal` when they get started.
+- The tutorial highlights controls such as the dropdown, text input, and microphone.
 
 ---
 
-## Teknologi yang Digunakan
+## Tech stack
 
 - **Frontend:** ReactJS, TailwindCSS
 - **Backend Workflow:** [n8n.io](https://n8n.io/)
-- **AI & Statistik:** Python (via n8n code nodes), Sklearn (Linear Regression)
-- **Gambar Grafik:** QuickChart API
+- **AI & statistics:** Python through n8n code nodes, scikit-learn for linear regression
+- **Chart rendering:** QuickChart API
 - **Cloud & Storage:** Supabase
 - **File Handling:** n8n Binary + JSON Convert
 - **Speech:** `react-speech-recognition`
 
 ---
 
-## Struktur Folder Utama
+## Project structure
 
 ```
 /frontend
@@ -63,20 +61,20 @@
 
 ---
 
-## Alur Kerja (n8n)
+## n8n workflow
 
-1. **Form Submission**
-   - File CSV diterima → dibaca sebagai binary → diubah ke JSON.
-2. **Statistik & Grafik**
-   - Hitung: min, mean, max, median, variance, range.
-   - Visualisasi: QuickChart bar chart dengan multi-dataset.
-3. **Insight & Laporan**
-   - Insight diringkas → file PDF dibuat otomatis (opsional).
-   - Dapat didownload via tombol/link.
+1. **Form submission**
+   - n8n receives the CSV, reads it as binary data, and converts it to JSON.
+2. **Statistics and charts**
+   - n8n calculates the minimum, mean, maximum, median, variance, and range.
+   - QuickChart generates a bar chart with multiple datasets.
+3. **Insights and reports**
+   - The workflow summarizes its findings and can generate a PDF report.
+   - Users can download the report from a button or link.
 
 ---
 
-## Contoh Dataset (4 numerik + 2 kategori)
+## Example dataset (4 numeric and 2 categorical columns)
 
 ```csv
 Revenue,Cost,Profit,GrowthRate,Category,Region
@@ -87,9 +85,9 @@ Revenue,Cost,Profit,GrowthRate,Category,Region
 
 ---
 
-## Cara Menjalankan
+## Running the project
 
-### 1. Jalankan React Frontend
+### 1. Run the React frontend
 
 ```bash
 cd frontend
@@ -97,25 +95,25 @@ npm install
 npm run dev
 ```
 
-### 2. Setup n8n Workflow
+### 2. Set up the n8n workflow
 
-- Deploy `csv-analysis.json` ke n8n.
-- Pastikan node `on form submission` menerima file.
-- Tambahkan credential PDF.co dan QuickChart bila diperlukan.
+- Deploy `csv-analysis.json` to n8n.
+- Make sure the `on form submission` node accepts files.
+- Add PDF.co and QuickChart credentials if needed.
 
-### 3. Supabase Setup
+### 3. Set up Supabase
 
-- Tambahkan kredensial Supabase di file `lib/supabaseClient.js`.
+- Add Supabase credentials to `lib/supabaseClient.js`.
 
 ---
 
-## Catatan Tambahan
+## Notes
 
-- Beberapa fitur (prediksi, grafik) hanya berjalan jika file CSV valid dan kolom numerik dikenali otomatis.
-- 
+- Forecasts and charts require a valid CSV with numeric columns the app can detect automatically.
+
 ---
 
 ## Credits
 
-- Mentor referensi: Michael Gerber (`The E-Myth`), Stephen Covey (`7 Habits`), Eric Ries (`The Lean Startup`)
-- Dibuat untuk kebutuhan hackathon & sebagai fondasi AI bisnis personal.
+- The mentors are based on the work of Michael Gerber (*The E-Myth*), Stephen Covey (*7 Habits*), and Eric Ries (*The Lean Startup*).
+- The team built Aivise for a hackathon as a starting point for a personal AI business advisor.

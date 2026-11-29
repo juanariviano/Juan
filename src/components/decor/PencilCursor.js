@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
-import { useTheme } from "../context/ThemeContext";
+import { useTheme } from "../../context/ThemeContext";
 
 const FADE_MS = 1400;
 const MAX_POINTS = 2400;
 const INTERACTIVE = 'a, button, input, textarea, select, label, [role="button"]';
 // Starting a drag on any of these keeps normal text selection.
-const TEXTY = "p, h1, h2, h3, li, dt, dd, mark, a, button, input, textarea, figcaption, [role='dialog']";
+const TEXTY = "p, h1, h2, h3, li, dt, dd, mark, a, button, input, textarea, figcaption, dialog, [role='dialog']";
 const SPARK_CHARS = ["✦", "✧", "•"];
 const INK = { light: "17, 17, 17", dark: "242, 242, 242" };
 
@@ -85,6 +85,9 @@ export default function PencilCursor() {
       down = true;
       // Scribbling from blank paper shouldn't paint a text selection across the page.
       if (!(e.target instanceof Element && e.target.closest(TEXTY))) {
+        // Blocking selection here also blocks the browser's usual click-to-clear.
+        const selection = window.getSelection();
+        if (selection && !selection.isCollapsed) selection.removeAllRanges();
         document.documentElement.style.userSelect = "none";
       }
       addPoint(e.clientX, e.clientY, true);

@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { List, X } from "@phosphor-icons/react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { site } from "../content";
-import useClock from "../hooks/useClock";
-import useScrolled from "../hooks/useScrolled";
-import { cn } from "../utils/utils";
-import PulseDot from "./ui/PulseDot";
-import ThemeToggle from "./ui/ThemeToggle";
+import { site } from "../../content";
+import useClock from "../../hooks/useClock";
+import useScrolled from "../../hooks/useScrolled";
+import { cn } from "../../utils/utils";
+import PulseDot from "../ui/PulseDot";
+import ThemeToggle from "../ui/ThemeToggle";
 
 const MORPH = "transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]";
 
@@ -28,7 +28,7 @@ export default function Navigation() {
             : "max-w-[920px] border-transparent bg-transparent py-2 pl-1 pr-0"
         )}
       >
-        <div className="hidden gap-5 font-mono text-[12.5px] sm:flex">
+        <div className="hidden gap-3.5 font-mono text-[12.5px] sm:flex md:gap-5">
           {site.nav.map((link) => (
             <a
               key={link.id}
@@ -43,7 +43,7 @@ export default function Navigation() {
         <span className="inline-flex items-center gap-2 whitespace-nowrap font-mono text-[11.5px] text-nb-ink2 sm:ml-auto">
           <PulseDot />
           {time} {site.clock.label}
-          <span className="max-[380px]:hidden">· {site.clock.city}</span>
+          <span className="max-[380px]:hidden sm:max-md:hidden">· {site.clock.city}</span>
         </span>
 
         <div className="ml-auto flex items-center gap-1.5 sm:ml-0">

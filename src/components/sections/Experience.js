@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { CaretDown, MapPin } from "@phosphor-icons/react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { experience } from "../content";
-import { tagId } from "../utils/utils";
-import Reveal from "./motion/Reveal";
-import SectionHeading from "./ui/SectionHeading";
+import { experience } from "../../content";
+import { cn, publicUrl, tagId } from "../../utils/utils";
+import Reveal from "../motion/Reveal";
+import SectionHeading from "../ui/SectionHeading";
 
 const EASE = [0.16, 1, 0.3, 1];
 
 function formatPeriod({ start, end }) {
+  if (!start) return end ?? "";
   const endLabel = !end || /^(now|present)$/i.test(end) ? "present" : end;
   return `${start} — ${endLabel}`;
 }
@@ -18,6 +19,7 @@ function ExperienceRow({ item }) {
   const [open, setOpen] = useState(Boolean(item.openByDefault));
   const bodyId = `exp-${tagId(item.company)}`;
   const period = formatPeriod(item);
+  const metadata = [period, item.location].filter(Boolean).join(" · ");
 
   return (
     <div>
@@ -28,8 +30,18 @@ function ExperienceRow({ item }) {
         onClick={() => setOpen((v) => !v)}
         className="flex w-full items-start gap-4 rounded-2xl px-5 py-5 text-left transition-colors hover:bg-nb-paper sm:px-6 sm:py-[22px]"
       >
-        <span className="flex h-[46px] w-[46px] flex-none items-center justify-center rounded-[10px] bg-nb-ink font-mono text-xs font-semibold text-nb-paper">
-          {item.logo}
+        <span
+          aria-hidden="true"
+          className={cn(
+            "flex h-[46px] w-[46px] flex-none items-center justify-center overflow-hidden rounded-[10px]",
+            item.logoImage
+              ? "border border-nb-rule bg-white"
+              : "bg-nb-ink font-mono text-xs font-semibold text-nb-paper"
+          )}
+        >
+          {item.logoImage ? (
+            <img src={publicUrl(item.logoImage)} alt="" className="h-full w-full object-cover" />
+          ) : item.logo}
         </span>
         <span className="block min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-2.5">
@@ -41,20 +53,23 @@ function ExperienceRow({ item }) {
             )}
           </span>
           <span className="mt-1 block text-[15px] text-nb-ink2">{item.role}</span>
-          <span className="mt-1.5 block font-mono text-[11.5px] text-nb-ink3 sm:hidden">
-            {period}
-            {item.location && ` · ${item.location}`}
-          </span>
-        </span>
-        <span className="hidden flex-none pt-0.5 text-right font-mono text-xs text-nb-ink2 sm:block">
-          <span className="block">{period}</span>
-          {item.location && (
-            <span className="mt-1.5 flex items-center justify-end gap-1 text-nb-ink3">
-              <MapPin size={12} aria-hidden="true" />
-              {item.location}
+          {metadata && (
+            <span className="mt-1.5 block font-mono text-[11.5px] text-nb-ink3 sm:hidden">
+              {metadata}
             </span>
           )}
         </span>
+        {metadata && (
+          <span className="hidden flex-none pt-0.5 text-right font-mono text-xs text-nb-ink2 sm:block">
+            {period && <span className="block">{period}</span>}
+            {item.location && (
+              <span className="mt-1.5 flex items-center justify-end gap-1 text-nb-ink3">
+                <MapPin size={12} aria-hidden="true" />
+                {item.location}
+              </span>
+            )}
+          </span>
+        )}
         <motion.span
           className="mt-3 flex-none text-nb-ink3"
           animate={{ rotate: open ? 180 : 0 }}

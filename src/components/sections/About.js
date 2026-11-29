@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useInView, useReducedMotion } from "motion/react";
-import { about, availability } from "../content";
-import Reveal from "./motion/Reveal";
-import SectionHeading from "./ui/SectionHeading";
+import { about, availability, hackathons, projects } from "../../content";
+import Reveal from "../motion/Reveal";
+import SectionHeading from "../ui/SectionHeading";
 
 const EASE = [0.16, 1, 0.3, 1];
+const projectCounts = { projects: projects.items.length, hackathons: hackathons.items.length };
 const LABEL_TILTS = [-2, 1.5, -1, 2.2, -1.6, 0.8, -2.4, 1.2, -0.6, 2, -1.8, 1, -1.2, 2.4, -0.8, 1.6];
 
 function CountUp({ to }) {
@@ -54,7 +55,7 @@ function StickyNote() {
         {stats.items.map((stat) => (
           <div key={stat.label} className="flex items-baseline gap-3">
             <span className="min-w-[58px] font-hand text-[42px] leading-none">
-              <CountUp to={stat.value} />
+              <CountUp to={projectCounts[stat.source] ?? stat.value} />
               {stat.suffix}
             </span>
             <span className="font-mono text-xs">{stat.label}</span>
@@ -97,7 +98,7 @@ export default function About() {
     >
       <SectionHeading id="about-h" section={about.section} />
 
-      <div className="mt-2 grid grid-cols-1 items-start gap-11 md:grid-cols-[250px_minmax(0,1fr)]">
+      <div className="mt-2 grid grid-cols-1 items-start gap-8 md:grid-cols-[250px_minmax(0,1fr)] md:gap-10">
         <StickyNote />
 
         <Reveal delay={0.1}>
@@ -118,9 +119,9 @@ export default function About() {
       </div>
 
       <div className="mt-14">
-        <p className="mb-4 font-hand text-base text-nb-ink3">{about.toolbox.title}</p>
+        <h3 id="toolbox-h" className="mb-4 font-hand text-base text-nb-ink3">{about.toolbox.title}</h3>
         <motion.ul
-          aria-label="Tech stack"
+          aria-labelledby="toolbox-h"
           className="m-0 flex list-none flex-wrap gap-x-2.5 gap-y-3.5 p-0"
           variants={reduce ? undefined : labelList}
           initial={reduce ? false : "hidden"}

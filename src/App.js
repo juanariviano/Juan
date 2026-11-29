@@ -1,12 +1,13 @@
-import Navigation from "./components/Navigation";
-import Hero from "./components/Hero";
-import Experience from "./components/Experience";
-import Projects from "./components/Projects";
-import About from "./components/About";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
-import WallDecor from "./components/WallDecor";
-import PencilCursor from "./components/PencilCursor";
+import Navigation from "./components/layout/Navigation";
+import Hero from "./components/sections/Hero";
+import Experience from "./components/sections/Experience";
+import Projects from "./components/sections/Projects";
+import Hackathons from "./components/sections/hackathons/Hackathons";
+import About from "./components/sections/About";
+import Contact from "./components/sections/Contact";
+import Footer from "./components/layout/Footer";
+import WallDecor from "./components/decor/WallDecor";
+import PencilCursor from "./components/decor/PencilCursor";
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
         <Hero />
         <Experience />
         <Projects />
+        <Hackathons />
         <About />
         <Contact />
       </main>

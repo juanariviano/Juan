@@ -1,10 +1,10 @@
 import { EnvelopeSimple, Eye } from "@phosphor-icons/react";
 import { motion, useReducedMotion } from "motion/react";
-import { availability, contact, profile } from "../content";
-import { useCvModal } from "../context/CvModalContext";
-import Reveal from "./motion/Reveal";
-import Button from "./ui/Button";
-import Squiggle from "./ui/Squiggle";
+import { availability, contact, profile } from "../../content";
+import { useCvModal } from "../../context/CvModalContext";
+import Reveal from "../motion/Reveal";
+import Button from "../ui/Button";
+import Squiggle from "../ui/Squiggle";
 
 const CHIP_TILTS = [-1, 1.5, -1.5, 1];
 

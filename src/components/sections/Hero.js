@@ -7,13 +7,13 @@ import {
   PencilSimple,
 } from "@phosphor-icons/react";
 import { motion, useReducedMotion } from "motion/react";
-import { availability, profile } from "../content";
-import { useCvModal } from "../context/CvModalContext";
-import useHandwriting from "../hooks/useHandwriting";
-import { cn, countHighlights, isExternalHref } from "../utils/utils";
-import HighlightText from "./ui/HighlightText";
-import PulseDot from "./ui/PulseDot";
-import Squiggle from "./ui/Squiggle";
+import { availability, profile } from "../../content";
+import { useCvModal } from "../../context/CvModalContext";
+import useHandwriting from "../../hooks/useHandwriting";
+import { cn, countHighlights, isExternalHref } from "../../utils/utils";
+import HighlightText from "../ui/HighlightText";
+import PulseDot from "../ui/PulseDot";
+import Squiggle from "../ui/Squiggle";
 
 const ICONS = {
   github: GithubLogo,

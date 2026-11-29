@@ -2,10 +2,10 @@ import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { NoteBlank, X } from "@phosphor-icons/react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { publicUrl } from "../utils/utils";
+import { publicUrl } from "../../utils/utils";
 
 // The README renderer (HTML parser, sanitizer, diagrams) only loads once a readme is opened.
-const Markdown = lazy(() => import("./ui/Markdown"));
+const Markdown = lazy(() => import("../ui/Markdown"));
 
 const NO_DESCRIPTION = "No description has been provided for this project yet.";
 

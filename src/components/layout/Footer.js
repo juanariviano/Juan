@@ -1,5 +1,5 @@
-import { site } from "../content";
-import { fillTemplate } from "../utils/utils";
+import { site } from "../../content";
+import { fillTemplate } from "../../utils/utils";
 
 export default function Footer() {
   const vars = { year: new Date().getFullYear() };

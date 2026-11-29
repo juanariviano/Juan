@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from "react";
-import CvModal from "../components/CvModal";
+import CvModal from "../components/dialogs/CvModal";
 
 const CvModalContext = createContext(null);
 

@@ -21,6 +21,7 @@
     --nb-sticky: #ebebeb;
     --nb-poster: #e4e4e4;
     --nb-shadow: rgba(0, 0, 0, 0.2);
+    --nb-story-accent: #80511f;
   }
 
   .dark {
@@ -41,6 +42,7 @@
     --nb-sticky: #242424;
     --nb-poster: #1f1f1f;
     --nb-shadow: rgba(0, 0, 0, 0.6);
+    --nb-story-accent: #edc88d;
   }
 
   html {
@@ -55,8 +57,8 @@
   }
 
   ::selection {
-    background: var(--nb-ink);
-    color: var(--nb-paper);
+    background: #c7d9ef;
+    color: #162638;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -116,6 +118,54 @@
     @apply pointer-events-none absolute block;
     background: var(--nb-tape);
     box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06);
+  }
+
+  .hackathon-lights {
+    --wire-drop: clamp(0.875rem, 2.4vw, 1.75rem);
+    position: relative;
+    height: calc(var(--wire-drop) + 1rem);
+  }
+
+  .hackathon-lights::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--wire-drop) * 2);
+    transform: translateY(-50%);
+    clip-path: inset(50% 0 0);
+    border: 1px solid var(--nb-ink3);
+    border-radius: 50%;
+    opacity: 0.55;
+    content: "";
+  }
+
+  .hackathon-light {
+    position: absolute;
+    top: calc(var(--wire-drop) * var(--light-depth) + 2px);
+    left: var(--light-position);
+    width: 7px;
+    height: 10px;
+    transform: translateX(-50%);
+    border: 1px solid #a78450;
+    border-radius: 35% 35% 55% 55%;
+    background: linear-gradient(145deg, #fff4d6, #dfb06a);
+    box-shadow: 0 2px 8px rgba(206, 152, 71, 0.35);
+  }
+
+  .hackathon-light::before {
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    transform: translateX(-50%);
+    border-radius: 1px;
+    background: var(--nb-ink3);
+    content: "";
+  }
+
+  .dark .hackathon-light {
+    border-color: #c49c61;
+    box-shadow: 0 0 9px rgba(232, 178, 85, 0.48);
   }
 
   .hatch {
