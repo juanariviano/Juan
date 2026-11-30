@@ -116,6 +116,7 @@ export default function Experience() {
   return (
     <section
       id="work"
+      tabIndex={-1}
       aria-labelledby="work-h"
       className="mx-auto max-w-[920px] px-6 pb-24 pt-6"
     >

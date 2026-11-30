@@ -162,6 +162,7 @@ export default function Projects() {
     <>
       <section
         id="projects"
+        tabIndex={-1}
         aria-labelledby="proj-h"
         className="mx-auto max-w-[920px] px-6 pb-24 pt-6"
       >

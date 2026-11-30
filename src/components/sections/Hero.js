@@ -58,6 +58,7 @@ export default function Hero() {
   return (
     <section
       id="top"
+      tabIndex={-1}
       aria-label="Intro"
       className="mx-auto max-w-[920px] px-6 pb-24 pt-16 sm:pt-24"
     >

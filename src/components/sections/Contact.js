@@ -16,6 +16,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
+      tabIndex={-1}
       aria-labelledby="contact-h"
       className="mx-auto max-w-[920px] px-6 pb-20 pt-6"
     >
