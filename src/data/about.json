@@ -24,7 +24,7 @@
     "items": [
       "Angular", "React", "Next.js", "TypeScript", "JavaScript", "Tailwind",
       "ASP.NET", "C#", "Node.js", "Python", "FastAPI", "Motoko", "SQL", "SQL Server",
-      "Firebase", "Supabase", "Clerk", "n8n"
+      "Firebase", "Supabase", "Clerk", "n8n", "Chrome Extension", "Machine Learning"
     ]
   }
 }

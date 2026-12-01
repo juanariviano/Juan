@@ -10,8 +10,10 @@
       "description": "Tally helps friends split costs from trips, meals, and household bills. Log who paid and split the expense evenly, by amount, or by receipt item. Tally keeps track of each person's balance, shows who needs to pay whom, and lets recipients confirm when a transfer arrives.",
       "image": "/projects/tally.png",
       "video": "/projects/tally.mp4",
+      "readme": "tally",
+      "github": "https://github.com/juanariviano/Tally",
       "live": "https://yourtally.vercel.app/",
-      "tech": ["Next.js", "React", "TypeScript", "Firebase", "Tailwind"]
+      "tech": ["Next.js", "TypeScript", "Firebase", "Tailwind"]
     },
     {
       "name": "Plotify",
