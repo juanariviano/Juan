@@ -81,6 +81,6 @@ A few conventions:
 - Project screenshots and optional demo videos belong in `public/projects/`. Set `"image"` and `"video"` to paths such as `"/projects/tally.png"` and `"/projects/tally.mp4"`.
 - Hackathon screenshots go in `public/hackathons/`, and employer logos go in `public/experience/`.
 - A project's or hackathon entry's `"readme"` value maps to `public/readmes/<readme>.md`.
-- Project filters are generated from each project's `tech` list and grouped by technology name, ignoring case.
+- Set an optional `badges` list in `projects.json` to show a project's distinctive features on its card. Cards use `tech` for badges by default.
 - `{year}` in `site.json` is replaced with the current year.
 - A fact in `about.json` with an empty `"value"` is hidden.

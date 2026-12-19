@@ -1,8 +1,8 @@
 {
   "nav": [
     { "id": "top", "label": "home" },
-    { "id": "work", "label": "work" },
     { "id": "projects", "label": "projects" },
+    { "id": "work", "label": "work" },
     { "id": "hackathons", "label": "hackathons" },
     { "id": "about", "label": "about" },
     { "id": "contact", "label": "contact" }
